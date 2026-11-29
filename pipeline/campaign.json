@@ -1,0 +1,86 @@
+{
+  "_comment": "Standard text for every post (approved 2026-10-06). English material -> 'en', Spanish -> 'es'. The personal Instagram carries both languages. Tags/hashtags: one fixed campaign hashtag + 2-5 chosen per post from its content. Not secret. Instagram caption handles carry no '@' for other platforms (Instagram would turn them into links to Instagram profiles). new_video/story_kicker/story_where = wording of the announcement posts that follow every YouTube upload (announce_youtube.py). en.cross = one-line pointer to the Spanish accounts (Umbral YouTube + Bluesky) appended to the English accounts block, for Umbral's visibility (2026-10-07).",
+  "en": {
+    "url": "https://4fund.com/rr7a3j",
+    "donate": "Support Ukraine by donating here:",
+    "pitch": "I'm personally raising funds to deliver a truck for medical evacuations and drone-detection equipment, helping save the lives of defenders and civilians in Ukraine.",
+    "follow": "Follow in English:",
+    "accounts": [
+      [
+        "YouTube",
+        "https://www.youtube.com/@ZapataCarratala",
+        "ZapataCarratala"
+      ],
+      [
+        "Instagram",
+        "https://www.instagram.com/zapatacarratala/",
+        "@zapatacarratala"
+      ],
+      [
+        "Facebook",
+        "https://www.facebook.com/carlos.zapatacarratala",
+        "Carlos Zapata Carratalá"
+      ],
+      [
+        "Bluesky",
+        "https://bsky.app/profile/zapatacarratala.bsky.social",
+        "zapatacarratala.bsky.social"
+      ]
+    ],
+    "fixed_tag": "StandWithUkraine",
+    "link_in_bio": "Donation link in bio.",
+    "overlay_word": "Donate",
+    "new_video": "New video out:",
+    "story_kicker": "NEW VIDEO",
+    "story_where": "Now on YouTube",
+    "cross": {
+      "label": "En español (Umbral de Europa):",
+      "accounts": [
+        [
+          "YouTube",
+          "https://www.youtube.com/@UmbralEuropa",
+          "UmbralEuropa"
+        ],
+        [
+          "Bluesky",
+          "https://bsky.app/profile/umbraleuropa.bsky.social",
+          "umbraleuropa.bsky.social"
+        ]
+      ]
+    }
+  },
+  "es": {
+    "url": "https://4fund.com/es/rr7a3j",
+    "donate": "Apoya a Ucrania donando aquí:",
+    "pitch": "Estoy recaudando fondos personalmente para entregar un camión de evacuación médica y equipos de detección de drones, para ayudar a salvar la vida de defensores y civiles en Ucrania.",
+    "follow": "Síguenos en español:",
+    "accounts": [
+      [
+        "YouTube",
+        "https://www.youtube.com/@UmbralEuropa",
+        "UmbralEuropa"
+      ],
+      [
+        "Instagram",
+        "https://www.instagram.com/zapatacarratala/",
+        "@zapatacarratala"
+      ],
+      [
+        "Facebook",
+        "https://www.facebook.com/profile.php?id=61595044254934",
+        "Umbral de Europa"
+      ],
+      [
+        "Bluesky",
+        "https://bsky.app/profile/umbraleuropa.bsky.social",
+        "umbraleuropa.bsky.social"
+      ]
+    ],
+    "fixed_tag": "UnidosPorUcrania",
+    "link_in_bio": "Enlace para donar en la bio.",
+    "overlay_word": "Dona",
+    "new_video": "Nuevo vídeo:",
+    "story_kicker": "NUEVO VÍDEO",
+    "story_where": "Ya en YouTube"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Which YouTube channel each language publishes to. Not secret. 'handle' is checked against the channel the OAuth token actually belongs to before every upload, so a wrong sign-in can never post to the wrong channel. Each channel has its own cached OAuth token (created by: python post_youtube.py --authorize all).",
+  "channels": {
+    "en": {
+      "name": "Zapata Carratala (personal, English)",
+      "handle": "@ZapataCarratala",
+      "token_file": "youtube_token_en.json"
+    },
+    "es": {
+      "name": "Umbral Europa (Spanish)",
+      "handle": "@UmbralEuropa",
+      "token_file": "youtube_token_es.json"
+    }
+  }
+}

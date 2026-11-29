@@ -1,0 +1,26 @@
+# Credentials: never commit
+secrets.json
+client_secret*.json
+youtube_token*.json
+*.token.json
+.env
+service_account*.json
+
+# Media and working files: they live in the Drive inbox or on the machine, not in git
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.MP4
+*.MOV
+*.wav
+*.mp3
+*.m4a
+inbox/
+work/
+out/
+logs/
+
+__pycache__/
+*.pyc
+.venv/

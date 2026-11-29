@@ -21,10 +21,18 @@ Last updated: 2026-11-29.
 - The old setup's last scheduled content went out on 2026-11-09 (14 long videos × 2 languages, 16 dailies, Oct 11 – Nov 9). Nothing has been
   queued since.
 
-## Waiting on the owner
-- **How posting should operate:** what kinds of files get dropped, which platforms each goes to, captions (written by the owner, by Claude,
-  or both), immediate vs scheduled, and review before publishing or not.
-- **Where the automation runs:** a scheduled Claude cloud routine, GitHub Actions, or both. It needs the credentials stored in that environment.
+## Decisions (owner, 2026-11-29)
+- **Inputs: any kind of file**, dropped in the Drive folder. Mostly vertical phone clips, but also photos in any orientation, longer videos,
+  and footage from a 4K stabilized camera. The pipeline must handle every case: vertical → Reel/Short, horizontal or long → regular YouTube video,
+  photos → image posts. 4K camera files are large (often HEVC/10-bit), so transcode them before upload.
+- **Platforms:** YouTube, Instagram, Facebook, Bluesky. Facebook means the **Page** "Umbral de Europa", because the API can't post to a personal profile.
+- **Runner: hybrid.** GitHub Actions does the mechanical steps (pick up new files, transcode, upload, post). Claude does editing and
+  contextual information (what a clip shows, captions, titles).
+- **The repo may be made public if needed** (for GitHub Pages hosting of `site/`).
+
+## Still open
+- **Timing and review:** decided later (post immediately vs on a schedule; approval step or not).
 - **Drive access method:** a Google service account with the folder shared to it (recommended: no expiring token), or OAuth.
-- **Privacy-policy hosting:** GitHub Pages on a private repo needs a paid GitHub plan. Otherwise a small public repo or Google Sites. Also a contact email for the policy.
-- **Move to the Kharkiv documentary repo:** how operations continue there.
+- **Public repo vs separate site repo:** recommended is to keep this repo private and publish only `site/` from a small public repo. Posting logs and
+  Claude's contextual notes (places, times) could otherwise be public before or after posting, which is an OPSEC risk.
+- **Contact email** for the privacy policy (`site/privacy.html`).

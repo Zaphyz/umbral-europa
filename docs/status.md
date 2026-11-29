@@ -15,7 +15,7 @@ Last updated: 2026-11-29.
 - Meta Page token: works (Page "Umbral de Europa"; IG @zapatacarratala).
 - Bluesky app passwords EN + ES: work.
 - YouTube EN + ES: **refresh tokens expired** (`invalid_grant`, Testing-mode app). They need re-authorizing, and publishing the OAuth app for unattended use.
-- Google Drive access for the drop folder: not set up yet.
+- Google Drive access for the drop folder: service account being set up (`docs/setup.md` step 5).
 
 ## History
 - The old setup's last scheduled content went out on 2026-11-09 (14 long videos × 2 languages, 16 dailies, Oct 11 – Nov 9). Nothing has been
@@ -28,11 +28,18 @@ Last updated: 2026-11-29.
 - **Platforms:** YouTube, Instagram, Facebook, Bluesky. Facebook means the **Page** "Umbral de Europa", because the API can't post to a personal profile.
 - **Runner: hybrid.** GitHub Actions does the mechanical steps (pick up new files, transcode, upload, post). Claude does editing and
   contextual information (what a clip shows, captions, titles).
-- **The repo may be made public if needed** (for GitHub Pages hosting of `site/`).
+- **The repo is public** (2026-11-29), so GitHub Pages can serve `site/`. Rule 11 in `CLAUDE.md` keeps operational data out of it.
+- **Facebook: the Page only** (2026-11-29). No personal-profile sharing. `language_routing.json` still has the old
+  `share_youtube` → personal-profile entry; replace it with a Page post when the posting flow is built.
+- **Drive access: Google service account** (2026-11-29). The folder is shared with it and has no link sharing. Folder id = Actions variable
+  `DRIVE_FOLDER_ID`.
+- **Privacy-policy contact:** c.zapata.carratala@gmail.com (filled in `site/privacy.html`).
+- **Windows task** "UmbralEuropa quota run": the owner deletes it.
+
+## In progress: one-time setup by the owner
+Checklist in `docs/setup.md`: make public, Pages, publish the OAuth app, re-authorize YouTube, service account + Drive share, Actions
+secrets, Claude app access. `.github/workflows/pages.yml` publishes `site/`. After the owner reports it done, a local session verifies the site,
+both YouTube tokens and Drive listing.
 
 ## Still open
-- **Timing and review:** decided later (post immediately vs on a schedule; approval step or not).
-- **Drive access method:** a Google service account with the folder shared to it (recommended: no expiring token), or OAuth.
-- **Public repo vs separate site repo:** recommended is to keep this repo private and publish only `site/` from a small public repo. Posting logs and
-  Claude's contextual notes (places, times) could otherwise be public before or after posting, which is an OPSEC risk.
-- **Contact email** for the privacy policy (`site/privacy.html`).
+- **Timing and review:** decided later (post immediately vs on a schedule; approval step or not). The posting workflow isn't built until then.

@@ -10,7 +10,8 @@ This replaces the old, much larger local setup (2026-09 to 2026-10) on the owner
 posts and a hand-scheduled backlog. The new pipeline is **deliberately simple**. Don't rebuild the old browser-driven steps unless
 asked. The exact posting design is still being decided (see `docs/status.md`): don't build it ahead of the owner's decisions.
 
-- Drop folder (Google Drive): https://drive.google.com/drive/folders/1kwGXAPYvdzLkhzU8WY56fXPlpm4syPlr
+- Drop folder (Google Drive): its folder id is the Actions variable `DRIVE_FOLDER_ID`, never written in the repo. Access is by a Google service
+  account the folder is shared with (key in the secret `GDRIVE_SERVICE_ACCOUNT_JSON`). The folder itself has no link sharing.
 - Footage for the Kharkiv documentary belongs to the separate repo `Zaphyz/kharkiv-documentary`, not here.
 
 ## Accounts (by spoken language)
@@ -46,6 +47,9 @@ Language routing lives in `pipeline/language_routing.json` + `pipeline/youtube_c
    where (platform, account, id/URL, visibility). Create YouTube uploads **private**, add captions, then flip to public.
 9. **Deleting:** never delete online content. Make it private / move it to drafts and tell the owner. Own local scratch files may be deleted freely.
 10. Instagram captions: write other platforms' handles **without "@"** (Instagram would link them to Instagram profiles).
+11. **This repo is public** (owner, 2026-11-29). Commit only code, config and the site. Never commit media, posting logs, captions or notes
+    about content that isn't published yet, places/times of filming, the Drive folder id or link, or anything from secrets. Working data
+    stays in Actions run storage or the Drive folder.
 
 ## Platform facts that shaped the code (re-verify if something fails)
 
@@ -53,7 +57,9 @@ Language routing lives in `pipeline/language_routing.json` + `pipeline/youtube_c
 - Meta: one app "Umbral de Europa" (id `4026358547666380`). Posting uses the **Page access token** (from a System User; doesn't expire). It works for both
   IG and FB Reels. Meta's real scheduling limit is 29×24 h ahead. Meta sometimes blocks video uploads (errors 1390008 / 368) for a while.
 - YouTube: a Short = vertical/square and ≤ 3 min. There is no Shorts API. Quota is 10,000 units/day (upload 1,600, captions 400).
-  The OAuth app is in **Testing**, so refresh tokens die after 7 days. Publishing it needs a public homepage + privacy-policy URL (drafts in `site/`).
+  OAuth app in Google Cloud project `calm-analogy-510018-r8`. In **Testing** its refresh tokens die after 7 days, so it is being moved to
+  **In production** (unverified is fine for the owner's own use). Homepage + privacy policy: `site/`, served by GitHub Pages
+  (`.github/workflows/pages.yml`) at https://zaphyz.github.io/umbral-europa/.
 - Bluesky: app passwords, `atproto` SDK, 300-char posts with real link/tag facets. Posts can't be edited.
 - Phone clips often carry a 90° display-matrix flag. ffmpeg autorotates it before filters, so never add a manual transpose.
 
@@ -62,6 +68,11 @@ Language routing lives in `pipeline/language_routing.json` + `pipeline/youtube_c
 Never commit or print them (`.gitignore` covers them). `pipeline/secrets_loader.py` reads `UMBRAL_SECRETS_JSON` (the whole secrets.json
 as one env var, for cloud environments) or files in `UMBRAL_SECRETS_DIR`. Template: `pipeline/secrets.example.json`. When checking secrets,
 print only masked structure (lengths/booleans).
+
+GitHub Actions secrets (names only; values set by the owner): `UMBRAL_SECRETS_JSON` (secrets.json: meta, youtube file names,
+bluesky_en/es), `YOUTUBE_CLIENT_SECRET_JSON`, `YOUTUBE_TOKEN_EN_JSON`, `YOUTUBE_TOKEN_ES_JSON`, `GDRIVE_SERVICE_ACCOUNT_JSON`.
+Variable: `DRIVE_FOLDER_ID`. A workflow writes the JSON secrets to files in a temp `UMBRAL_SECRETS_DIR`. The owner's local copies live
+in `E:\Windows user data\Desktop\VibeDev\UmbralEuropa\pipeline\daily_post\` (outside any repo). Setup steps: `docs/setup.md`.
 
 ## Git
 

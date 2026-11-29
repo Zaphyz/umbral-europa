@@ -46,7 +46,7 @@ Last updated: 2026-11-30.
   "UmbralFiles" (My Drive → Ukraine War), tested reading and writing. The folder's general access went from "anyone with the link can
   edit" to **Restricted**.
 - Actions: secret `UMBRAL_CREDENTIALS` (bundle, see `CLAUDE.md`) and variable `DRIVE_FOLDER_ID`.
-- Claude GitHub app: installed on all of the owner's repositories. A permission-update request from the app awaits the owner's review.
+- Claude GitHub app: installed on all of the owner's repositories. The owner accepted its read-only Dependabot-alerts permission on 2026-11-30.
 
 ## Still open
 - **Timing and review:** decided later (post immediately vs on a schedule; approval step or not). The posting workflow isn't built until then.

@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-29.
+Last updated: 2026-11-30.
 
 ## Done
 - Repo created and seeded from the old local pipeline (`E:\Windows user data\Desktop\VibeDev\UmbralEuropa\pipeline\daily_post`, last used
@@ -14,8 +14,8 @@ Last updated: 2026-11-29.
 ## Credential state (checked 2026-11-29 from the owner's PC)
 - Meta Page token: works (Page "Umbral de Europa"; IG @zapatacarratala).
 - Bluesky app passwords EN + ES: work.
-- YouTube EN + ES: **refresh tokens expired** (`invalid_grant`, Testing-mode app). They need re-authorizing, and publishing the OAuth app for unattended use.
-- Google Drive access for the drop folder: service account being set up (`docs/setup.md` step 5).
+- YouTube EN + ES: re-authorized 2026-11-30 with the app in production; both refresh.
+- Google Drive access: service account, working (2026-11-30).
 
 ## History
 - The old setup's last scheduled content went out on 2026-11-09 (14 long videos × 2 languages, 16 dailies, Oct 11 – Nov 9). Nothing has been
@@ -36,10 +36,17 @@ Last updated: 2026-11-29.
 - **Privacy-policy contact:** c.zapata.carratala@gmail.com (filled in `site/privacy.html`).
 - **Windows task** "UmbralEuropa quota run": the owner deletes it.
 
-## In progress: one-time setup by the owner
-Checklist in `docs/setup.md`: make public, Pages, publish the OAuth app, re-authorize YouTube, service account + Drive share, Actions
-secrets, Claude app access. `.github/workflows/pages.yml` publishes `site/`. After the owner reports it done, a local session verifies the site,
-both YouTube tokens and Drive listing.
+## One-time setup: done (2026-11-30)
+- Repo public. GitHub Pages serves `site/` at https://zaphyz.github.io/umbral-europa/ (and `privacy.html`).
+- Google OAuth app "Umbral de Europa Daily Post" (project `calm-analogy-510018-r8`) is **In production**, unverified. Branding has the
+  home page, privacy policy and authorized domain `zaphyz.github.io`.
+- YouTube re-authorized: EN @ZapataCarratala (c.zapata.carratala@gmail.com), ES @UmbralEuropa (umbral.europa@gmail.com). Both tokens
+  refresh. They should no longer expire after 7 days; confirm after 2026-12-07.
+- Drive: API enabled. Service account `umbral-drive@calm-analogy-510018-r8.iam.gserviceaccount.com` is Editor on the drop folder
+  "UmbralFiles" (My Drive → Ukraine War), tested reading and writing. The folder's general access went from "anyone with the link can
+  edit" to **Restricted**.
+- Actions: secret `UMBRAL_CREDENTIALS` (bundle, see `CLAUDE.md`) and variable `DRIVE_FOLDER_ID`.
+- Claude GitHub app: installed on all of the owner's repositories. A permission-update request from the app awaits the owner's review.
 
 ## Still open
 - **Timing and review:** decided later (post immediately vs on a schedule; approval step or not). The posting workflow isn't built until then.

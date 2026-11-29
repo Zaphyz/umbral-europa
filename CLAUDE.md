@@ -69,10 +69,11 @@ Never commit or print them (`.gitignore` covers them). `pipeline/secrets_loader.
 as one env var, for cloud environments) or files in `UMBRAL_SECRETS_DIR`. Template: `pipeline/secrets.example.json`. When checking secrets,
 print only masked structure (lengths/booleans).
 
-GitHub Actions secrets (names only; values set by the owner): `UMBRAL_SECRETS_JSON` (secrets.json: meta, youtube file names,
-bluesky_en/es), `YOUTUBE_CLIENT_SECRET_JSON`, `YOUTUBE_TOKEN_EN_JSON`, `YOUTUBE_TOKEN_ES_JSON`, `GDRIVE_SERVICE_ACCOUNT_JSON`.
-Variable: `DRIVE_FOLDER_ID`. A workflow writes the JSON secrets to files in a temp `UMBRAL_SECRETS_DIR`. The owner's local copies live
-in `E:\Windows user data\Desktop\VibeDev\UmbralEuropa\pipeline\daily_post\` (outside any repo). Setup steps: `docs/setup.md`.
+GitHub Actions: **one secret, `UMBRAL_CREDENTIALS`** = a JSON object {file name: content} with `secrets.json` (meta, youtube file
+names, bluesky_en/es), `client_secret.json`, `youtube_token_en.json`, `youtube_token_es.json`, `service_account.json` (Drive). A workflow
+passes it as the env var `UMBRAL_CREDENTIALS`; `secrets_loader.py` unpacks it into a private temp folder. Variable: `DRIVE_FOLDER_ID`.
+The owner's local copies live in `E:\Windows user data\Desktop\VibeDev\UmbralEuropa\pipeline\daily_post\` (outside any repo). After a
+credential changes, rebuild the secret with `pipeline/bundle_credentials.py <that folder> | clip` and the owner pastes it. Setup: `docs/setup.md`.
 
 ## Git
 

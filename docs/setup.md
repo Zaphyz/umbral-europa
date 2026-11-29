@@ -1,5 +1,7 @@
 # One-time setup (owner)
 
+**Completed 2026-11-30** (see `docs/status.md`). Kept as the reference for redoing any step.
+
 Decided 2026-11-29: repo public, Facebook = the Page only, Drive access by a Google service account, privacy-policy contact
 c.zapata.carratala@gmail.com. Do the steps in this order: each one needs the one before.
 
@@ -50,26 +52,16 @@ Same project:
    untick "Notify". Then set **General access → Restricted**, so the folder isn't open to anyone with the link. If the folder is in a
    *shared drive*, add the email as a member with **Content manager** instead.
 
-## 6. GitHub: add the secrets
+## 6. GitHub: add the secret and variable
 
 github.com/Zaphyz/umbral-europa → **Settings → Secrets and variables → Actions**.
 
-**Secrets tab → New repository secret**, one per row. Copy each file with the PowerShell line, then paste it as the value:
-
-| Name | Copy command (run in the credential folder) |
-|---|---|
-| `UMBRAL_SECRETS_JSON` | `Get-Content -Raw secrets.json \| Set-Clipboard` |
-| `YOUTUBE_CLIENT_SECRET_JSON` | `Get-Content -Raw client_secret.json \| Set-Clipboard` |
-| `YOUTUBE_TOKEN_EN_JSON` | `Get-Content -Raw youtube_token_en.json \| Set-Clipboard` |
-| `YOUTUBE_TOKEN_ES_JSON` | `Get-Content -Raw youtube_token_es.json \| Set-Clipboard` |
-| `GDRIVE_SERVICE_ACCOUNT_JSON` | `Get-Content -Raw service_account.json \| Set-Clipboard` |
-
-The YouTube tokens must be the new ones from step 4. Afterwards clear the clipboard: `Set-Clipboard -Value " "`.
-
-**Variables tab → New repository variable:** `DRIVE_FOLDER_ID` = the part of the Drive folder link after `/folders/`, without `?usp=sharing`.
-
-Also check **Settings → Actions → General → Fork pull request workflows**: keep "Require approval" on, so strangers' pull requests
-can't run workflows.
+- **Secret `UMBRAL_CREDENTIALS`**: all five credential files in one JSON object. Build it straight onto the clipboard, paste it as the
+  value, then clear the clipboard (`Set-Clipboard -Value " "`):
+  `python pipeline/bundle_credentials.py "E:\Windows user data\Desktop\VibeDev\UmbralEuropa\pipeline\daily_post" | clip`
+  Redo this whenever a credential changes (for example after re-authorizing YouTube).
+- **Variable `DRIVE_FOLDER_ID`**: the part of the Drive folder link after `/folders/`.
+- **Settings → Actions → General → Fork pull request workflows**: keep "Require approval" on.
 
 ## 7. GitHub: give Claude cloud sessions access
 

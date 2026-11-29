@@ -1,6 +1,10 @@
 """Where credentials and external tools are found, so the same code runs on the Windows PC and in a cloud session.
 
 Credentials (never committed, see .gitignore):
+  UMBRAL_CREDENTIALS   one JSON object {file name: file content} holding secrets.json, client_secret.json,
+                       youtube_token_en.json, youtube_token_es.json and service_account.json (the GitHub Actions
+                       secret of the same name; build it with bundle_credentials.py). The files are written to a
+                       private temp folder at import and SECRETS_DIR points there. Otherwise:
   UMBRAL_SECRETS_JSON  the whole secrets.json content as one JSON string (cloud environments), or
   UMBRAL_SECRETS_DIR   folder holding secrets.json, client_secret.json and youtube_token_*.json
                        (default: this pipeline/ folder, the old local layout).
@@ -15,7 +19,24 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SECRETS_DIR = Path(os.environ.get("UMBRAL_SECRETS_DIR") or HERE)
+CREDENTIAL_FILES = ("secrets.json", "client_secret.json", "youtube_token_en.json", "youtube_token_es.json",
+                    "service_account.json")
+
+
+def _unpack_bundle(raw):
+    import tempfile
+    folder = Path(tempfile.mkdtemp(prefix="umbral-secrets-"))
+    for name, content in json.loads(raw).items():
+        if name not in CREDENTIAL_FILES:
+            continue
+        target = folder / name
+        target.write_text(json.dumps(content), encoding="utf-8")
+        os.chmod(target, 0o600)
+    return folder
+
+
+SECRETS_DIR = (_unpack_bundle(os.environ["UMBRAL_CREDENTIALS"]) if os.environ.get("UMBRAL_CREDENTIALS")
+               else Path(os.environ.get("UMBRAL_SECRETS_DIR") or HERE))
 
 
 def load_secrets():

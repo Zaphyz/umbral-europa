@@ -41,7 +41,7 @@ Last updated: 2026-11-30.
 - Google OAuth app "Umbral de Europa Daily Post" (project `calm-analogy-510018-r8`) is **In production**, unverified. Branding has the
   home page, privacy policy and authorized domain `zaphyz.github.io`.
 - YouTube re-authorized: EN @ZapataCarratala (c.zapata.carratala@gmail.com), ES @UmbralEuropa (umbral.europa@gmail.com). Both tokens
-  refresh. They should no longer expire after 7 days; confirm after 2026-12-07.
+  refresh. Confirmed 2026-12-13 (13 days after re-authorizing): both still refresh, so they no longer expire after 7 days.
 - Drive: API enabled. Service account `umbral-drive@calm-analogy-510018-r8.iam.gserviceaccount.com` is Editor on the drop folder
   "UmbralFiles" (My Drive → Ukraine War), tested reading and writing. The folder's general access went from "anyone with the link can
   edit" to **Restricted**.
